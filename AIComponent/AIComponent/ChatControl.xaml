@@ -105,11 +105,26 @@
 					FontSize="22"
 					Foreground="{DynamicResource PrimaryBrush}"
 					PathDataAttach.PathData="{DynamicResource Icon_Setting}"
-					ToolTip="切换设置 / 对话" />
+					ToolTip="切换设置 / 对话"
+					Visibility="{Binding ShowModelSettings, ElementName=Root, Converter={StaticResource BoolVisibility}}" />
 			</StackPanel>
 		</Grid>
 		<Grid Grid.Row="1">
-			<Grid x:Name="ChatPage" Visibility="{Binding IsSettingsOpen, Converter={StaticResource BooleanToReVisibility}}">
+			<Grid x:Name="ChatPage">
+				<Grid.Style>
+					<Style TargetType="Grid">
+						<Setter Property="Visibility" Value="Visible" />
+						<Style.Triggers>
+							<MultiDataTrigger>
+								<MultiDataTrigger.Conditions>
+									<Condition Binding="{Binding IsSettingsOpen}" Value="True" />
+									<Condition Binding="{Binding ShowModelSettings, ElementName=Root}" Value="True" />
+								</MultiDataTrigger.Conditions>
+								<Setter Property="Visibility" Value="Collapsed" />
+							</MultiDataTrigger>
+						</Style.Triggers>
+					</Style>
+				</Grid.Style>
 				<Grid.RowDefinitions>
 					<RowDefinition Height="Auto" />
 					<RowDefinition />
@@ -123,8 +138,9 @@
 						VerticalAlignment="Center"
 						FontSize="16"
 						Foreground="#999999"
-						Text="有什么可以帮你？"
+						Text="{Binding WelcomeMessage, ElementName=Root}"
 						TextAlignment="Center"
+						TextWrapping="Wrap"
 						Visibility="{Binding IsEmpty, Converter={StaticResource BoolVisibility}}" />
 					<AduScrollViewer
 						x:Name="MessagesScroller"
@@ -161,7 +177,7 @@
 						<AduSkin:AduButton
 							x:Name="AttachDirectoryButton"
 							Width="Auto"
-							Margin="8,0,0,0"
+							Margin="4,0,0,0"
 							Padding="10,0"
 							Click="SelectDirectory"
 							Content="添加目录"
@@ -280,7 +296,21 @@
 					</Grid>
 				</Grid>
 			</Grid>
-			<Border x:Name="SettingsPage" Visibility="{Binding IsSettingsOpen, Converter={StaticResource BoolVisibility}}">
+			<Border x:Name="SettingsPage">
+				<Border.Style>
+					<Style TargetType="Border">
+						<Setter Property="Visibility" Value="Collapsed" />
+						<Style.Triggers>
+							<MultiDataTrigger>
+								<MultiDataTrigger.Conditions>
+									<Condition Binding="{Binding IsSettingsOpen}" Value="True" />
+									<Condition Binding="{Binding ShowModelSettings, ElementName=Root}" Value="True" />
+								</MultiDataTrigger.Conditions>
+								<Setter Property="Visibility" Value="Visible" />
+							</MultiDataTrigger>
+						</Style.Triggers>
+					</Style>
+				</Border.Style>
 				<AduSkin:AduScrollViewer
 					Padding="10,4"
 					HorizontalScrollBarVisibility="Disabled"

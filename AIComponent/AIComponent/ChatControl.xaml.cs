@@ -7,6 +7,30 @@ namespace AIComponent;
 
 public partial class ChatControl : UserControl
 {
+    public static readonly DependencyProperty WelcomeMessageProperty = DependencyProperty.Register(
+        nameof(WelcomeMessage), typeof(string), typeof(ChatControl), new PropertyMetadata("有什么可以帮你？"));
+
+    public static readonly DependencyProperty ShowModelSettingsProperty = DependencyProperty.Register(
+        nameof(ShowModelSettings), typeof(bool), typeof(ChatControl),
+        new PropertyMetadata(true, (sender, args) =>
+        {
+            if (!(bool)args.NewValue) ((ChatControl)sender).ViewModel.CloseSettings();
+        }));
+
+    /// <summary>The message displayed when the conversation is empty.</summary>
+    public string WelcomeMessage
+    {
+        get => (string)GetValue(WelcomeMessageProperty);
+        set => SetValue(WelcomeMessageProperty, value);
+    }
+
+    /// <summary>Whether the built-in model settings button and page are shown.</summary>
+    public bool ShowModelSettings
+    {
+        get => (bool)GetValue(ShowModelSettingsProperty);
+        set => SetValue(ShowModelSettingsProperty, value);
+    }
+
     public ChatViewModel ViewModel { get; } = new();
     public ChatWorkspace Workspace { get => ViewModel.Workspace; set => ViewModel.Workspace = value; }
     public AiAssistant? Assistant { get => ViewModel.Assistant; set => ViewModel.Assistant = value; }

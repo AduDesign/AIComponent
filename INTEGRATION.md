@@ -26,6 +26,16 @@ Ollama 可不填密钥，实际工具支持取决于所选模型。
 xmlns:ai="clr-namespace:AIComponent;assembly=AIComponent"
 嵌入 <ai:ChatControl x:Name="Chat" />。
 
+可通过依赖属性设置空对话提示语和模型设置入口，支持 XAML 绑定和运行时修改：
+
+```xml
+<ai:ChatControl x:Name="Chat"
+                WelcomeMessage="你好，需要我帮你做什么？"
+                ShowModelSettings="False" />
+```
+
+`WelcomeMessage` 是空对话提示文本，默认为“有什么可以帮你？”，设置为空字符串即可不显示文字；有消息时提示始终隐藏。`ShowModelSettings` 默认为 `True`，控制右上角设置按钮和设置页，设为 `False` 时关闭已打开的设置页并返回聊天。宿主仍可通过 `Workspace` 配置模型。
+
 代码：
 var workspace = new ChatWorkspace();
 workspace.RegisterTool(new YourBusinessTool());

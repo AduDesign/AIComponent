@@ -165,6 +165,7 @@ public sealed class ChatViewModel : NotifyPropertyBase
 		get => isSettingsOpen;
 		private set { SetProperty(ref isSettingsOpen, value); }
 	}
+	internal void CloseSettings() => IsSettingsOpen = false;
 	public bool IsBusy
 	{
 		get => isBusy;
