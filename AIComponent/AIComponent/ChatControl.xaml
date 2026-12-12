@@ -60,6 +60,7 @@
 									<Setter TargetName="Bubble" Property="CornerRadius" Value="12,2,12,12" />
 									<Setter TargetName="Bubble" Property="HorizontalAlignment" Value="Right" />
 									<Setter TargetName="Bubble" Property="Margin" Value="20,0,0,0" />
+									<Setter TargetName="PlainMessage" Property="Foreground" Value="White" />
 								</Trigger>
 								<Trigger Property="ReceptionType" Value="Receiver">
 									<Setter TargetName="Bubble" Property="Margin" Value="0,0,20,0" />
